@@ -3,10 +3,28 @@
 마이크 녹음 → Whisper 한국어 받아쓰기 → 대화형 AI → gTTS 한국어 음성 출력.
 한국 시각으로 대화를 표시하고 최근 6회 대화를 답변에 반영합니다.
 
+## Windows 10·11에서 실행
+
+1. [Windows용 Python](https://www.python.org/downloads/windows/)에서 Python 3.12 64비트와 Python Launcher를 설치합니다.
+2. [프로젝트 ZIP 다운로드](https://github.com/hikang123/voicebot/archive/refs/heads/main.zip) 후 **모두 압축 풀기**를 선택합니다.
+3. 압축을 푼 폴더에서 **start_windows.bat**을 더블클릭합니다. 인터넷 연결이 필요합니다.
+4. 실행기가 같은 폴더에 `donga` 가상환경을 만들고 패키지 설치와 테스트를 진행합니다. 브라우저가 열리지 않으면 콘솔에 표시된 로컬 주소를 엽니다.
+5. 체험 모드에서 동작을 확인합니다. 종료할 때 실행 창에서 Ctrl+C를 누릅니다.
+
+기본 녹음기는 FFmpeg 없이 작동합니다. 수업용 녹음기를 쓰려면 PowerShell에서 아래 명령으로 설치 후 터미널과 VS Code를 다시 열고 실행합니다.
+
+```powershell
+winget install --id Gyan.FFmpeg --exact --source winget
+ffmpeg -version
+ffprobe -version
+```
+
+보안 설정이나 PowerShell 실행 정책을 변경할 필요가 없습니다. VS Code에서는 `donga\Scripts\python.exe`를 선택합니다. 기존 환경이 호환되지 않으면 ZIP을 새 폴더에 풀어 다시 실행합니다.
+
 ## macOS에서 실행
 
 Python 3.12 권장. 터미널에서 프로젝트 폴더로 이동한 뒤 아래 명령을 실행합니다.
-이 Mac에서는 이미 donga가 만들어져 있습니다. 설치하려면 인터넷 연결이 필요합니다.
+실행 스크립트가 donga를 자동 생성합니다. 설치하려면 인터넷 연결이 필요합니다.
 
 ```sh
 bash 실행.command

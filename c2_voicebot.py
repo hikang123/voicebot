@@ -1,15 +1,15 @@
 """동아 AI랩 미니 프로젝트 1 · 음성 비서."""
 import io
 import os
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
+from shutil import which
 
 PROMPT = "한국어 음성 비서입니다. 질문에 정확하고 친절하게, 읽기 좋은 세 문장 이내로 답하세요."
 LIMIT = 60
 
 
 def timestamp():
-    return datetime.now(ZoneInfo("Asia/Seoul")).strftime("%H:%M")
+    return datetime.now(timezone(timedelta(hours=9), "KST")).strftime("%H:%M")
 
 
 def transcribe(client, data):
@@ -95,7 +95,10 @@ def main():
     turn = str(state.turn)
     data = None
     if mode == "AI 대화":
-        legacy = st.checkbox("수업 예제 녹음기 사용 (FFmpeg 필요)", key="legacy")
+        available = bool(which("ffmpeg") and which("ffprobe"))
+        if not available:
+            st.caption("FFmpeg가 없어 기본 녹음기를 사용합니다. 마이크 녹음은 그대로 가능합니다.")
+        legacy = available and st.checkbox("수업 예제 녹음기 사용 (FFmpeg 필요)", key="legacy")
         if legacy:
             from audiorecorder import audiorecorder
             clip = audiorecorder("녹음 시작", "녹음 종료", key="rec_" + turn)
