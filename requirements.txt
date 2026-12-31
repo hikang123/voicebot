@@ -1,0 +1,6 @@
+streamlit>=1.42,<2
+streamlit-audiorecorder>=0.0.6,<1
+audioop-lts; python_version >= "3.13"
+openai>=1.60,<3
+gTTS>=2.5,<3
+python-dotenv>=1,<2
